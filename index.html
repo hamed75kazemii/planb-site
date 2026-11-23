@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>پلن‌بی | سیستم سفارش، انبار و باشگاه مشتریان کافه</title>
     <meta
       name="description"
@@ -19,188 +19,514 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200..900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/style.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="assets/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   </head>
   <body>
-    <header class="nav">
-      <a class="brand" href="#top" aria-label="پلن‌بی">
-        <span class="brand-mark" aria-hidden="true">B</span>
-        <span>پلن‌بی</span>
-      </a>
-      <nav aria-label="بخش‌ها">
-        <a href="#features">امکانات</a>
-        <a href="#inventory">انبار</a>
-        <a href="#club">باشگاه مشتریان</a>
-        <a href="#benefits">چرا پلن‌بی</a>
-      </nav>
-      <a class="btn btn-small" href="#contact">درخواست دمو</a>
+    <!-- Shared icons -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-out" viewBox="0 0 24 24">
+        <path d="M17 17 7 7m0 8V7h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.500 5.5a2 2 0 0 1 2-2Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-brush" viewBox="0 0 200 14" preserveAspectRatio="none">
+        <path d="M3 8.500C42 3.200 118 1.600 197 4.200c1.600.1 1.700 1.900.1 2.100C128 7 62 8.800 5 12.600c-2.600.2-4.300-3.500-2-4.100Z" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#main">رفتن به محتوا</a>
+    <div class="top-sentinel" data-top-sentinel aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="پلن‌بی، بالای صفحه">
+          <span>پلن‌بی</span>
+          <svg class="brush" aria-hidden="true"><use href="#i-brush" /></svg>
+        </a>
+        <nav class="nav" aria-label="بخش‌ها" data-nav>
+          <a href="#features">سفارش و منو</a>
+          <a href="#inventory">انبار</a>
+          <a href="#club">باشگاه مشتریان</a>
+          <a href="#benefits">چرا پلن‌بی</a>
+          <a href="#faq">پرسش‌ها</a>
+        </nav>
+        <a class="btn btn--sm header-cta" href="#contact">درخواست دمو</a>
+        <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>
+          <span class="menu-btn-label">منو</span>
+          <span class="menu-btn-icon" aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
 
-    <main id="top">
+    <!-- Mobile menu -->
+    <dialog class="menu" id="menu" aria-label="منو" data-menu>
+      <div class="menu-top">
+        <span class="brand"
+          ><span>پلن‌بی</span><svg class="brush" aria-hidden="true"><use href="#i-brush" /></svg
+        ></span>
+        <button class="menu-btn is-close" type="button" data-menu-close>
+          <span class="menu-btn-label">بستن</span>
+          <span class="menu-btn-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <nav class="menu-links" aria-label="بخش‌ها">
+        <a href="#how" style="--i: 0"><span class="num">۰۱</span>چطور کار می‌کند</a>
+        <a href="#features" style="--i: 1"><span class="num">۰۲</span>سفارش و منو</a>
+        <a href="#inventory" style="--i: 2"><span class="num">۰۳</span>انبار هوشمند</a>
+        <a href="#club" style="--i: 3"><span class="num">۰۴</span>باشگاه مشتریان</a>
+        <a href="#benefits" style="--i: 4"><span class="num">۰۵</span>چرا پلن‌بی</a>
+        <a href="#faq" style="--i: 5"><span class="num">۰۶</span>پرسش‌های پرتکرار</a>
+      </nav>
+      <div class="menu-foot">
+        <a class="btn btn--block" href="#contact">درخواست دمو</a>
+        <a class="menu-tel" href="tel:+989382867267"><bdi dir="ltr">۰۹۳۸ ۲۸۶ ۷۲۶۷</bdi></a>
+      </div>
+    </dialog>
+
+    <main id="main">
       <!-- Hero -->
-      <section class="hero">
-        <div class="hero-text">
-          <p class="eyebrow">برای کافه‌ها و رستوران‌ها</p>
-          <h1>کافه‌ات را <span class="accent">دیجیتال</span> کن، بدون دردسر</h1>
-          <p class="lead">
-            سفارش از روی میز، منوی دیجیتال، انبار هوشمند، حسابداری و باشگاه مشتریان؛ همه در یک وب‌اپ فارسی، روی گوشی
-            مشتری و پنل مدیریت خودت.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">دموی رایگان بگیر</a>
-            <a class="btn btn-ghost" href="#features">امکانات را ببین</a>
+      <section class="hero" id="top" data-hero>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="kicker rise" style="--d: 0">برای کافه‌ها و رستوران‌ها</p>
+            <h1 class="display">
+              <span class="line"><span style="--d: 1">کافه‌ات را</span></span>
+              <span class="line"
+                ><span style="--d: 2"
+                  ><span class="marked"
+                    >دیجیتال<svg class="brush" aria-hidden="true"><use href="#i-brush" /></svg
+                  ></span>
+                  کن،</span
+                ></span
+              >
+              <span class="line"><span style="--d: 3">بدون دردسر.</span></span>
+            </h1>
+            <p class="lead rise" style="--d: 5">
+              سفارش از روی میز، منوی دیجیتال، انبار هوشمند، حسابداری و باشگاه مشتریان؛ همه در یک وب‌اپ فارسی، روی گوشی
+              مشتری و پنل مدیریت خودت.
+            </p>
+            <div class="hero-actions rise" style="--d: 6">
+              <a class="btn" href="#contact"
+                >دموی رایگان بگیر<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg
+              ></a>
+              <a class="link" href="#how">چطور کار می‌کند</a>
+            </div>
+            <ul class="hero-points rise" style="--d: 7">
+              <li>بدون نصب اپلیکیشن</li>
+              <li>کاملاً فارسی و راست‌چین</li>
+              <li>حالت شب و روز</li>
+            </ul>
           </div>
-          <ul class="hero-points">
-            <li>بدون نصب اپلیکیشن</li>
-            <li>کاملاً فارسی و راست‌چین</li>
-            <li>حالت شب و روز</li>
-          </ul>
-        </div>
-        <div class="hero-phones" aria-hidden="true">
-          <img class="phone phone-back" src="assets/img/04-chat-light.jpg" alt="" loading="eager" />
-          <img class="phone phone-front" src="assets/img/01-menu-light.jpg" alt="" loading="eager" />
+
+          <div class="hero-stage rise" style="--d: 4" aria-hidden="true">
+            <span class="sun"></span>
+            <div class="shot shot--back">
+              <div class="phone"><img src="assets/img/07-admin-orders.jpg" alt="" width="585" height="1266" /></div>
+            </div>
+            <div class="shot shot--front">
+              <div class="phone"><img src="assets/img/01-menu-light.jpg" alt="" width="585" height="1266" /></div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- How it works -->
-      <section class="steps" aria-label="چطور کار می‌کند">
-        <div class="step">
-          <span class="step-n">۱</span>
-          <h3>اسکن کیوآر میز</h3>
-          <p>هر میز یک کیوآر کد دارد؛ مشتری با دوربین گوشی اسکن می‌کند.</p>
-        </div>
-        <div class="step">
-          <span class="step-n">۲</span>
-          <h3>سفارش از روی منو</h3>
-          <p>منو روی گوشی باز می‌شود، سفارش ثبت می‌شود و وضعیتش را لحظه‌به‌لحظه می‌بیند.</p>
-        </div>
-        <div class="step">
-          <span class="step-n">۳</span>
-          <h3>آماده‌سازی و تحویل</h3>
-          <p>سفارش در پنل تو می‌نشیند؛ با تحویل، مواد اولیه خودکار از انبار کم می‌شود.</p>
+      <section class="section how" id="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <p class="kicker">چطور کار می‌کند</p>
+            <h2 id="how-title">از اسکن تا تحویل، در سه قدم</h2>
+          </header>
+          <ol class="steps" data-reveal>
+            <li class="step" style="--i: 0">
+              <h3>اسکن</h3>
+              <span class="step-arrow" aria-hidden="true"></span>
+              <p>هر میز یک کیوآر کد دارد؛ مشتری با دوربین گوشی اسکن می‌کند.</p>
+            </li>
+            <li class="step" style="--i: 1">
+              <h3>سفارش</h3>
+              <span class="step-arrow" aria-hidden="true"></span>
+              <p>منو روی گوشی باز می‌شود، سفارش ثبت می‌شود و وضعیتش را لحظه‌به‌لحظه می‌بیند.</p>
+            </li>
+            <li class="step" style="--i: 2">
+              <h3>تحویل</h3>
+              <p>سفارش در پنل تو می‌نشیند؛ با تحویل، مواد اولیه خودکار از انبار کم می‌شود.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
       <!-- Ordering -->
-      <section class="feature" id="features">
-        <div class="feature-text">
-          <p class="eyebrow">سفارش و منو</p>
-          <h2>سفارش از روی میز، <span class="accent">بدون صف</span></h2>
-          <ul class="checks">
-            <li>منوی دیجیتال با دسته‌بندی؛ قیمت را عوض کنی، همان لحظه روی همهٔ گوشی‌ها عوض می‌شود.</li>
-            <li>مشتری وضعیت سفارشش را می‌بیند: جدید، در حال آماده‌سازی، آماده، تحویل‌شده.</li>
-            <li>تا وقتی سفارش را تأیید نکرده‌ای، مشتری خودش می‌تواند ویرایش یا لغوش کند.</li>
-            <li>کد تخفیف و کمپین تبلیغاتی، با محاسبهٔ خودکار در سبد خرید.</li>
-            <li>کیوآر کد هر صندلی را از پنل می‌سازی و چاپ می‌کنی.</li>
-          </ul>
+      <section class="section chapter" id="features" aria-labelledby="features-title">
+        <div class="wrap chapter-grid">
+          <div class="chapter-copy">
+            <header data-reveal>
+              <p class="kicker"><span class="num">۰۱</span>سفارش و منو</p>
+              <h2 id="features-title">سفارش از روی میز، بدون صف</h2>
+              <p class="chapter-lead">منوی دیجیتال با دسته‌بندی، روی گوشی خود مشتری.</p>
+            </header>
+            <dl class="spec">
+              <div data-reveal>
+                <dt>منوی همیشه به‌روز</dt>
+                <dd>قیمت را عوض کنی، همان لحظه روی همهٔ گوشی‌ها عوض می‌شود.</dd>
+              </div>
+              <div data-reveal>
+                <dt>وضعیت لحظه‌ای</dt>
+                <dd>مشتری وضعیت سفارشش را می‌بیند: جدید، در حال آماده‌سازی، آماده، تحویل‌شده.</dd>
+              </div>
+              <div data-reveal>
+                <dt>ویرایش و لغو</dt>
+                <dd>تا وقتی سفارش را تأیید نکرده‌ای، مشتری خودش می‌تواند ویرایش یا لغوش کند.</dd>
+              </div>
+              <div data-reveal>
+                <dt>تخفیف و کمپین</dt>
+                <dd>کد تخفیف و کمپین تبلیغاتی، با محاسبهٔ خودکار در سبد خرید.</dd>
+              </div>
+              <div data-reveal>
+                <dt>کیوآر هر صندلی</dt>
+                <dd>کیوآر کد هر صندلی را از پنل می‌سازی و چاپ می‌کنی.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="shots shots--2" data-reveal>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/01-menu-dark.jpg" alt="منوی دیجیتال در حالت شب" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>منو، حالت شب</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/02-cart.jpg" alt="سبد سفارش مشتری" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>سبد سفارش</figcaption>
+            </figure>
+          </div>
         </div>
-        <figure class="showcase">
-          <img src="assets/img/showcase-customer.jpg" alt="منوی دیجیتال، سبد سفارش و حالت شب روی سه گوشی" loading="lazy" />
-        </figure>
       </section>
 
       <!-- Inventory -->
-      <section class="feature feature-alt" id="inventory">
-        <div class="feature-text">
-          <p class="eyebrow">انبار هوشمند</p>
-          <h2>انبار <span class="accent">وصل به منو</span>؛ خودش حساب می‌کند</h2>
-          <ul class="checks">
-            <li>برای هر آیتم «دستور تهیه» تعریف می‌کنی؛ مثلاً هر لته ۱۸ گرم قهوه و ۲۰۰ میلی‌لیتر شیر.</li>
-            <li>با تحویل هر سفارش، مواد اولیه خودکار از موجودی کم می‌شود.</li>
-            <li>هر سفارش موجودی را برای خودش رزرو می‌کند؛ دو نفر آخرین برش کیک را سفارش نمی‌دهند.</li>
-            <li>آیتمی که موادش تمام شده، در منوی مشتری خودکار «ناموجود» می‌شود.</li>
-            <li>هشدار مواد رو به اتمام، و ثبت همهٔ ورود کالا، دورریز و شمارش‌ها با تاریخ.</li>
-          </ul>
+      <section class="section chapter chapter--band chapter--flip" id="inventory" aria-labelledby="inventory-title">
+        <div class="wrap chapter-grid">
+          <div class="chapter-copy">
+            <header data-reveal>
+              <p class="kicker"><span class="num">۰۲</span>انبار هوشمند</p>
+              <h2 id="inventory-title">انبار وصل به منو؛ خودش حساب می‌کند</h2>
+              <p class="chapter-lead">سفارش‌ها، موجودی و فروش روزانه در یک پنل مدیریت.</p>
+            </header>
+            <dl class="spec">
+              <div data-reveal>
+                <dt>دستور تهیه</dt>
+                <dd>برای هر آیتم «دستور تهیه» تعریف می‌کنی؛ مثلاً هر لته ۱۸ گرم قهوه و ۲۰۰ میلی‌لیتر شیر.</dd>
+              </div>
+              <div data-reveal>
+                <dt>کسر خودکار</dt>
+                <dd>با تحویل هر سفارش، مواد اولیه خودکار از موجودی کم می‌شود.</dd>
+              </div>
+              <div data-reveal>
+                <dt>رزرو موجودی</dt>
+                <dd>هر سفارش موجودی را برای خودش رزرو می‌کند؛ دو نفر آخرین برش کیک را سفارش نمی‌دهند.</dd>
+              </div>
+              <div data-reveal>
+                <dt>ناموجودِ خودکار</dt>
+                <dd>آیتمی که موادش تمام شده، در منوی مشتری خودکار «ناموجود» می‌شود.</dd>
+              </div>
+              <div data-reveal>
+                <dt>هشدار و سابقه</dt>
+                <dd>هشدار مواد رو به اتمام، و ثبت همهٔ ورود کالا، دورریز و شمارش‌ها با تاریخ.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="shots shots--3" data-reveal>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/09-admin-inventory.jpg" alt="موجودی انبار در پنل مدیریت" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>انبار</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/10-admin-recipes.jpg" alt="دستور تهیهٔ آیتم‌های منو" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>دستور تهیه</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/08b-admin-charts.jpg" alt="نمودار فروش روزانه" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>گزارش فروش</figcaption>
+            </figure>
+          </div>
         </div>
-        <figure class="showcase">
-          <img src="assets/img/showcase-admin.jpg" alt="پنل سفارش‌ها، انبار، دستور تهیه و نمودار فروش" loading="lazy" />
-        </figure>
       </section>
 
       <!-- Club -->
-      <section class="feature" id="club">
-        <div class="feature-text">
-          <p class="eyebrow">باشگاه مشتریان</p>
-          <h2>کافه‌ات را <span class="accent">پاتوق</span> کن</h2>
-          <ul class="checks">
-            <li>مشتری‌ها با مهارتشان پروفایل می‌سازند و هم‌دیگر را پیدا می‌کنند.</li>
-            <li>پیام‌رسان داخلی با عکس، ویدیو، فایل، پیام صوتی، ریپلای و واکنش.</li>
-            <li>درخواست همکاری و پروژه‌های مشترک؛ آدم‌ها دور کافهٔ تو جمع می‌شوند.</li>
-            <li>بازی دوز و مارپله داخل کافه؛ دلیلی برای بیشتر ماندن و دوباره آمدن.</li>
-            <li>گزارش و مسدود کردن کاربر، با بررسی گزارش‌ها در پنل مدیریت.</li>
-          </ul>
-        </div>
-        <figure class="showcase">
-          <img src="assets/img/showcase-club.jpg" alt="گفتگوها، چت، مهارت‌ها و پروژه‌ها روی چهار گوشی" loading="lazy" />
-        </figure>
-      </section>
-
-      <!-- Gallery -->
-      <section class="gallery" aria-label="نمای صفحه‌ها">
-        <h2>نگاهی به صفحه‌ها</h2>
-        <div class="gallery-row">
-          <figure><img src="assets/img/01-menu-dark.jpg" alt="منو در حالت شب" loading="lazy" /><figcaption>منو، حالت شب</figcaption></figure>
-          <figure><img src="assets/img/02-cart.jpg" alt="سبد سفارش" loading="lazy" /><figcaption>سبد سفارش</figcaption></figure>
-          <figure><img src="assets/img/04-chat-dark.jpg" alt="چت در حالت شب" loading="lazy" /><figcaption>چت، حالت شب</figcaption></figure>
-          <figure><img src="assets/img/07-admin-orders.jpg" alt="سفارش‌ها در پنل مدیریت" loading="lazy" /><figcaption>سفارش‌ها</figcaption></figure>
-          <figure><img src="assets/img/09-admin-inventory.jpg" alt="انبار" loading="lazy" /><figcaption>انبار</figcaption></figure>
-          <figure><img src="assets/img/08b-admin-charts.jpg" alt="نمودار فروش روزانه" loading="lazy" /><figcaption>گزارش فروش</figcaption></figure>
+      <section class="section chapter" id="club" aria-labelledby="club-title">
+        <div class="wrap chapter-grid">
+          <div class="chapter-copy">
+            <header data-reveal>
+              <p class="kicker"><span class="num">۰۳</span>باشگاه مشتریان</p>
+              <h2 id="club-title">کافه‌ات را پاتوق کن</h2>
+              <p class="chapter-lead">دلیلی برای بیشتر ماندن و دوباره آمدن.</p>
+            </header>
+            <dl class="spec">
+              <div data-reveal>
+                <dt>پروفایل مهارت</dt>
+                <dd>مشتری‌ها با مهارتشان پروفایل می‌سازند و هم‌دیگر را پیدا می‌کنند.</dd>
+              </div>
+              <div data-reveal>
+                <dt>پیام‌رسان داخلی</dt>
+                <dd>با عکس، ویدیو، فایل، پیام صوتی، ریپلای و واکنش.</dd>
+              </div>
+              <div data-reveal>
+                <dt>همکاری و پروژه</dt>
+                <dd>درخواست همکاری و پروژه‌های مشترک؛ آدم‌ها دور کافهٔ تو جمع می‌شوند.</dd>
+              </div>
+              <div data-reveal>
+                <dt>بازی داخل کافه</dt>
+                <dd>دوز و مارپله؛ برای بیشتر ماندن و دوباره آمدن.</dd>
+              </div>
+              <div data-reveal>
+                <dt>گزارش و مسدودسازی</dt>
+                <dd>گزارش و مسدود کردن کاربر، با بررسی گزارش‌ها در پنل مدیریت.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="shots shots--3" data-reveal>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/03-chats.jpg" alt="فهرست گفتگوها" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>گفتگوها</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/04-chat-dark.jpg" alt="صفحهٔ چت در حالت شب" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>چت، حالت شب</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone">
+                <img src="assets/img/06-projects.jpg" alt="پروژه‌های مشترک" width="585" height="1266" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>پروژه‌ها</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       <!-- Benefits -->
-      <section class="benefits" id="benefits">
-        <h2>چرا <span class="accent">پلن‌بی</span>؟</h2>
-        <div class="cards">
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">⏱️</span>
-            <h3>کار کمتر برای پرسنل</h3>
-            <p>سفارش‌گیری سر میز حذف می‌شود و خطای سفارش کم می‌شود.</p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">📦</span>
-            <h3>کنترل واقعی انبار</h3>
-            <p>می‌دانی چه چیزی کم دارد، قبل از اینکه تمام شود.</p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">📈</span>
-            <h3>فروش بیشتر</h3>
-            <p>منوی همیشه به‌روز، کد تخفیف، کمپین و گزارش فروش روزانه.</p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">🤝</span>
-            <h3>مشتری وفادار</h3>
-            <p>باشگاه، چت و بازی، کافه را به پاتوق تبدیل می‌کند.</p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">🛡️</span>
-            <h3>امن و قابل اعتماد</h3>
-            <p>ثبت‌نام با کد تأیید، پشتیبان‌گیری شبانه و به‌روزرسانی بدون قطعی.</p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">🎨</span>
-            <h3>به اسم و رنگ تو</h3>
-            <p>برند، لوگو، رنگ‌ها و منوی کافه‌ات روی سیستم پیاده می‌شود.</p>
-          </article>
+      <section class="section benefits" id="benefits" aria-labelledby="benefits-title">
+        <div class="wrap">
+          <header class="section-head" data-reveal>
+            <p class="kicker">چرا پلن‌بی</p>
+            <h2 id="benefits-title">شش دلیل که کار کافه را سبک‌تر می‌کند</h2>
+          </header>
+          <ol class="index">
+            <li data-reveal>
+              <span class="num" aria-hidden="true">۰۱</span>
+              <h3>کار کمتر برای پرسنل</h3>
+              <p>سفارش‌گیری سر میز حذف می‌شود و خطای سفارش کم می‌شود.</p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">۰۲</span>
+              <h3>کنترل واقعی انبار</h3>
+              <p>می‌دانی چه چیزی کم داری، قبل از اینکه تمام شود.</p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">۰۳</span>
+              <h3>فروش بیشتر</h3>
+              <p>منوی همیشه به‌روز، کد تخفیف، کمپین و گزارش فروش روزانه.</p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">۰۴</span>
+              <h3>مشتری وفادار</h3>
+              <p>باشگاه، چت و بازی، کافه را به پاتوق تبدیل می‌کند.</p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">۰۵</span>
+              <h3>امن و قابل اعتماد</h3>
+              <p>ثبت‌نام با کد تأیید، پشتیبان‌گیری شبانه و به‌روزرسانی بدون قطعی.</p>
+            </li>
+            <li data-reveal>
+              <span class="num" aria-hidden="true">۰۶</span>
+              <h3>به اسم و رنگ تو</h3>
+              <p>برند، لوگو، رنگ‌ها و منوی کافه‌ات روی سیستم پیاده می‌شود.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <header class="faq-head" data-reveal>
+            <p class="kicker">پرسش‌های پرتکرار</p>
+            <h2 id="faq-title">قبل از تماس، شاید جوابت همین‌جا باشد</h2>
+            <p class="faq-more">
+              سؤال دیگری داری؟
+              <a class="link" href="#contact">با ما در تماس باش</a>
+            </p>
+          </header>
+          <div class="faq-list" data-faq>
+            <div class="faq-item is-open" data-reveal>
+              <h3>
+                <button class="faq-q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+                  <span>مشتری باید اپلیکیشن نصب کند؟</span><span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+                <div>
+                  <p>نه. پلن‌بی یک وب‌اپ است؛ مشتری کیوآر میز را با دوربین گوشی اسکن می‌کند و منو همان‌جا در مرورگر باز می‌شود.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <h3>
+                <button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                  <span>سفارش‌ها را کجا می‌بینم؟</span><span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+                <div>
+                  <p>
+                    هر سفارش همان لحظه در پنل مدیریت می‌نشیند. از همان‌جا وضعیتش را جلو می‌بری: در حال آماده‌سازی، آماده،
+                    تحویل‌شده؛ و مشتری هم روی گوشی خودش می‌بیند.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <h3>
+                <button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                  <span>اگر مشتری اشتباه سفارش بدهد چه می‌شود؟</span><span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+                <div>
+                  <p>تا وقتی سفارش را تأیید نکرده‌ای، مشتری خودش می‌تواند آن را ویرایش یا لغو کند؛ بدون اینکه کسی را صدا بزند.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <h3>
+                <button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                  <span>انبار چطور به منو وصل می‌شود؟</span><span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+                <div>
+                  <p>
+                    برای هر آیتم منو یک «دستور تهیه» تعریف می‌کنی. با تحویل هر سفارش، مواد اولیه خودکار از موجودی کم می‌شود
+                    و آیتمی که موادش تمام شده، در منوی مشتری «ناموجود» می‌شود.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <h3>
+                <button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                  <span>می‌شود با اسم و رنگ کافهٔ خودم باشد؟</span><span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+                <div>
+                  <p>بله. برند، لوگو، رنگ‌ها و منوی کافه‌ات روی سیستم پیاده می‌شود.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <h3>
+                <button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                  <span>اطلاعات کافه‌ام امن است؟</span><span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+                <div>
+                  <p>ثبت‌نام با کد تأیید انجام می‌شود، هر شب از داده‌ها پشتیبان گرفته می‌شود و به‌روزرسانی‌ها بدون قطعی است.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <h3>
+                <button class="faq-q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+                  <span>چطور شروع کنم؟</span><span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+                <div>
+                  <p>
+                    تماس بگیر یا در تلگرام پیام بده. نسخهٔ نمایشی را نشانت می‌دهیم و دربارهٔ راه‌اندازی روی کافه یا رستوران
+                    خودت صحبت می‌کنیم.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- Contact -->
-      <section class="contact" id="contact">
-        <h2>همین حالا تماس بگیر</h2>
-        <p>برای دیدن نسخهٔ نمایشی و راه‌اندازی روی کافه یا رستوران خودت، با ما در تماس باش.</p>
-        <div class="contact-ways">
-          <a class="contact-way" href="tel:+989382867267">📞 <bdi dir="ltr">۰۹۳۸ ۲۸۶ ۷۲۶۷</bdi></a>
-          <a class="contact-way" href="https://t.me/hamed_kzy" target="_blank" rel="noopener">✈️ تلگرام <bdi dir="ltr">@hamed_kzy</bdi></a>
-          <a class="contact-way" href="https://instagram.com/ilhan_kzy" target="_blank" rel="noopener">📷 اینستاگرام <bdi dir="ltr">@ilhan_kzy</bdi></a>
+      <section class="contact" id="contact" aria-labelledby="contact-title" data-contact>
+        <div class="wrap">
+          <header class="contact-head" data-reveal>
+            <p class="kicker">درخواست دمو</p>
+            <h2 class="display" id="contact-title">همین حالا تماس بگیر.</h2>
+            <p class="lead">برای دیدن نسخهٔ نمایشی و راه‌اندازی روی کافه یا رستوران خودت، با ما در تماس باش.</p>
+          </header>
+          <div class="contact-ways">
+            <a class="contact-way" href="tel:+989382867267" data-reveal>
+              <span class="contact-label">تلفن</span>
+              <bdi class="contact-value" dir="ltr">۰۹۳۸ ۲۸۶ ۷۲۶۷</bdi>
+              <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg>
+            </a>
+            <a class="contact-way" href="https://t.me/hamed_kzy" target="_blank" rel="noopener" data-reveal>
+              <span class="contact-label">تلگرام</span>
+              <bdi class="contact-value" dir="ltr">@hamed_kzy</bdi>
+              <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg>
+            </a>
+            <a class="contact-way" href="https://instagram.com/ilhan_kzy" target="_blank" rel="noopener" data-reveal>
+              <span class="contact-label">اینستاگرام</span>
+              <bdi class="contact-value" dir="ltr">@ilhan_kzy</bdi>
+              <svg class="icon" aria-hidden="true"><use href="#i-out" /></svg>
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>پلن‌بی · سیستم سفارش، انبار و باشگاه مشتریان برای کافه و رستوران</p>
-      <p class="footer-note">تصاویر از نسخهٔ نمایشی با داده‌های نمونه است.</p>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top" aria-label="پلن‌بی، بالای صفحه">
+          <span>پلن‌بی</span>
+          <svg class="brush" aria-hidden="true"><use href="#i-brush" /></svg>
+        </a>
+        <p>سیستم سفارش، انبار و باشگاه مشتریان برای کافه و رستوران</p>
+        <p class="footer-note">تصاویر از نسخهٔ نمایشی با داده‌های نمونه است.</p>
+      </div>
     </footer>
+
+    <!-- Mobile action bar -->
+    <div class="dock" data-dock>
+      <a class="btn btn--block" href="#contact">درخواست دمو</a>
+      <a class="btn btn--icon btn--line" href="tel:+989382867267" aria-label="تماس تلفنی">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+      </a>
+    </div>
   </body>
 </html>
